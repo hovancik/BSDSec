@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '3.4.1'
+ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 8.1.0'
@@ -9,6 +9,8 @@ gem 'pg'
 # Asset pipeline
 gem 'sprockets-rails'
 gem 'dartsass-rails'
+# Sprockets requires the legacy create_additions parser option from json 2.x.
+gem 'json', '< 3'
 
 # bundle exec rake doc:rails generates the API under doc/api.
 # gem 'sdoc', '~> 0.4.0', group: :doc
