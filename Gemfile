@@ -27,14 +27,14 @@ gem 'dartsass-rails'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-  gem 'byebug', '~> 12.0'
+  gem 'byebug', '~> 13.0'
 
   gem 'foreman'
   gem 'listen'
   # A Ruby gem to load environment variables from `.env`.
   gem 'dotenv-rails'
   # Code coverage
-  gem 'simplecov', require: false
+  gem 'simplecov', '~> 1.3', require: false
 end
 
 group :test do
@@ -49,12 +49,12 @@ gem 'kaminari'
 gem 'friendly_id', '~> 5.6'
 
 # PUMA (for heroku)
-gem 'puma', '~> 7.2'
+gem 'puma', '~> 8.1'
 
 gem 'bootsnap', '~> 1.19'
 
 # Monitoring
-gem 'scout_apm', '~> 6.0'
+gem 'scout_apm', '~> 7.0'
 
 # Error tracking
 gem 'rollbar', '~> 3.7'
