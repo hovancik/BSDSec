@@ -380,7 +380,7 @@ DEPENDENCIES
   sprockets-rails
 
 RUBY VERSION
-  ruby 3.4.13
+  ruby 4.0.10
 
 BUNDLED WITH
   4.1.1

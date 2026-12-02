@@ -1,4 +1,4 @@
-FROM ruby:3.4.13
+FROM ruby:4.0.10
 
 # Install dependencies including jemalloc for memory optimization
 RUN apt-get update -qq && apt-get install -y libpq-dev libjemalloc2
