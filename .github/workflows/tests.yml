@@ -16,6 +16,7 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v4
+
       - name: Install Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -33,3 +34,26 @@ jobs:
         run: bundle exec rails test
         env:
           TEST_EMAIL: a@b.cd
+
+      - name: Build production assets
+        run: bundle exec rails assets:clobber assets:precompile
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: "1"
+
+      - name: Verify production boot
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: "1"
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/bsdsec_test
+        run: |
+          bundle exec rails server -b 127.0.0.1 -p 3000 &
+          server_pid=$!
+          trap 'kill $server_pid' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:3000/up >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1

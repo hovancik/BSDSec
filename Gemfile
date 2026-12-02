@@ -39,6 +39,11 @@ group :development, :test do
   gem 'simplecov', require: false
 end
 
+group :test do
+  gem 'capybara', '>= 2.15', '< 4.0'
+  gem 'selenium-webdriver'
+end
+
 #PAGINATION
 gem 'kaminari'
 
