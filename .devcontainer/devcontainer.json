@@ -6,13 +6,10 @@
   "features": {
     "ghcr.io/devcontainers/features/sshd:1": {},
     "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
-      "packages": "libpq-dev, libvips, postgresql-client-15"
+      "packages": "libpq-dev, libvips42, postgresql-client-15"
     },
     "ghcr.io/devcontainers/features/git:1": {
       "version": "latest"
-    },
-    "ghcr.io/devcontainers/features/ruby:1": {
-      "version": "4.0.10"
     },
     "ghcr.io/devcontainers/features/common-utils:2": {
       "username": "vscode",
