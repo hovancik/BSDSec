@@ -1,4 +1,4 @@
-FROM ruby:4.0.10
+FROM ruby:4.1.0
 
 # Install dependencies including jemalloc for memory optimization
 RUN apt-get update -qq && apt-get install -y libpq-dev libjemalloc2
@@ -10,6 +10,5 @@ ENV MALLOC_CONF=dirty_decay_ms:1000,narenas:2,background_thread:true
 RUN mkdir /BSDSec
 WORKDIR /BSDSec
 ADD Gemfile Gemfile.lock /BSDSec/
-RUN bundle update --bundler
 RUN bundle install
 ADD . /BSDSec
